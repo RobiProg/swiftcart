@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- DaisiUI and Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- font Awesome -->
+    <script src="https://kit.fontawesome.com/93d7a608c1.js" crossorigin="anonymous"></script>
+</head>
+
+
+<body>
+    <div id="navbar"></div>
+    <!-- Open the modal using ID.showModal() method -->
+
+    <dialog id="cart_modal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <div id="cart_content"></div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <!-- if there is a button in form, it will close the modal -->
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <main>
+        <section class="categories max-w-11/12 mx-auto my-4">
+            <h2 class="text-2xl font-bold text-center">Our Products</h2>
+            <ul id="categoris-container" class="flex flex-wrap  lg:justify-center gap-3 py-4">
+
+
+
+            </ul>
+        </section>
+        <section class="trending my-10 max-w-11/12 mx-auto">
+            <h2 id="product_type" class="text-3xl font-bold">all</h2>
+            <div id="trending-product-container" class=" grid grid-cols-1 lg:grid-cols-3 gap-4 my-4">
+
+            </div>
+        </section>
+        <!-- Open the modal using ID.showModal() method -->
+
+        <dialog id="details" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box">
+                <div id="modal_content" class="space-y-3">
+
+
+                </div>
+                <div class="modal-action">
+                    <form method="dialog">
+                        <!-- if there is a button in form, it will close the modal -->
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+    </main>
+    <section id="footer">
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <script>
+        fetch("navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            })
+    </script>
+    <script>
+        fetch("footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            })
+
+    </script>
+
+    <script src="allProduct.js"></script>
+
+</body>
+
+</html>
